@@ -1,3 +1,10 @@
-[Lec.01材料与工艺培训.pdf](Lec.01材料与工艺培训.pdf)
+---
+title: 材料与工艺培训
+tags: [RoboMaster]
+---
 
-  <iframe src="https://docs.google.com/viewer?url=https://github.com/Kinlauu/Kinlauu/raw/main/docs/RM/PPT/Lec.01材料与工艺培训.pdf&embedded=true" style="width:100%; height:600px;" frameborder="0"></iframe>
+# 材料与工艺培训
+
+[阅读原版讲义](Lec.01材料与工艺培训.pdf)　·　[回到知识地图](../../index.md#t20)
+
+<iframe src="Lec.01材料与工艺培训.pdf" title="Lec.01材料与工艺培训" style="width:100%; height:72vh" loading="lazy"></iframe>

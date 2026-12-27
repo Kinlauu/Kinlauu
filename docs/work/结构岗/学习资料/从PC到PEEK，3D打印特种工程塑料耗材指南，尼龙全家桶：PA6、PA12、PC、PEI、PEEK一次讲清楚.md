@@ -1,3 +1,10 @@
+---
+title: 工程塑料选材指南
+tags: [材料与工艺]
+---
+
+[关联知识点](../../../index.md#t23)　·　[设计笔记](../../index.md)
+
 > 来源链接：https://www.bilibili.com/video/BV168LD6UEbf/?spm_id_from=333.337.search-card.all.click&vd_source=e1b4d71d327e91bf7653d57bd6c3644d
 
 # 3D打印特种工程塑料耗材指南：从PC到PEEK，尼龙全家桶详解
@@ -96,11 +103,11 @@
 
 - 另一张选购速查表（硬性前提）——工程塑料通用。
 
-  <img src="D:\ZJUERS\浙江大学\个人文档\求职\学习资料\pic\image-20260624115432284.png" alt="image-20260624115432284" style="zoom:50%;" />
+  <img loading="lazy" src="figures/image-20260624115432284.png" alt="image-20260624115432284" style="zoom:50%;" />
 
-<img src="D:\ZJUERS\浙江大学\个人文档\求职\学习资料\pic\image-20260624113518995.png" alt="image-20260624113518995" style="zoom: 33%;" />
+<img loading="lazy" src="figures/image-20260624113518995.png" alt="image-20260624113518995" style="zoom: 33%;" />
 
-<img src="D:\ZJUERS\浙江大学\个人文档\求职\学习资料\pic\image-20260624113451033.png" alt="image-20260624113451033" style="zoom: 33%;" />
+<img loading="lazy" src="figures/image-20260624113451033.png" alt="image-20260624113451033" style="zoom: 33%;" />
 
 ## 6. 核心口诀（视频末尾）
 

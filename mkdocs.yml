@@ -1,13 +1,15 @@
 site_name: Kinlau's Blog
-site_url: https://mydomain.org/mysite
+site_url: https://kinlauu.github.io/Kinlauu/
 
 #导航栏设置
 nav:
   #类别
-  - Work: 
+  - 知识地图: index.md
+  - 结构手册: handbook.md
+  - 设计笔记:
       - work/index.md
       - 结构岗: 
-        - work/work.md
+        - work/结构岗/work.md
         - 学习资料:
           - work/结构岗/学习资料/机械复习清单.md
           - work/结构岗/学习资料/工程力学框架.md
@@ -16,7 +18,7 @@ nav:
           - work/结构岗/学习资料/3D打印60+种耗材怎么选？收藏这些表就够了。耗材后缀大全系列讲解视频收官，60种材料一套逻辑选对.md
           - work/结构岗/学习资料/从PC到PEEK，3D打印特种工程塑料耗材指南，尼龙全家桶：PA6、PA12、PC、PEI、PEEK一次讲清楚.md
           - work/结构岗/学习资料/金博士碳纤维3D打印演讲.md
-  - RM:
+  - RoboMaster:
     - RM/机械组自学内容一览.md
     - 培训:
       - RM/PPT/Lec.01材料与工艺培训.md
@@ -31,7 +33,7 @@ nav:
       # - study/index.md
       # - 通识: 
           
-  - University: #EMM
+  - 大学与升学: #EMM
     - 前言: EMM/index.md
     - 总览: EMM/Contents.md
     - 保送: 
@@ -72,16 +74,17 @@ nav:
           - 信电导师方向:  EMM/Master/ZJUers/信电导师方向.xlsx
           - 25级港澳台保研公示: EMM/Master/ZJUers/25港澳台保研公示.md
 
-  - Tag: tag.md
+  - 标签: tag.md
 
-  - Else: 
-    - Else/test.md
+
 
 
 
 #[UI]界面设置
 theme:
   name: material
+  logo: atlas/k.svg
+  favicon: atlas/k.svg
   #改变语言
   custom_dir: docs/overrides
   language: zh
@@ -100,13 +103,10 @@ theme:
         name: Switch to light mode
         primary: grey
   #改变字体
-  font:
-    text: Roboto
+  font: false
   features: 
     - announce.dismiss #呈现可标记为由用户读取的临时公告，可以包含一个用于取消当前公告的按钮
-    - navigation.instant 
     #- header.autohide  #自动隐藏
-    - navigation.instant.progress
     # - navigation.prune #渲染的 HTML 中仅包含可见的导航项
     - navigation.tracking #地址栏中的 URL 将自动更新为在目录中突出显示的活动锚点
     - navigation.tabs #顶级部分将呈现在上面视口标题下方的菜单层中，但在移动设备上保持原样
@@ -160,16 +160,21 @@ plugins:
       # pagination_per_page: 5
       pagination_url_format: "page/{page}"
   
-  - tags:
-      tags_file: tag.md  #分类标签
+  - tags
 
   - search:
       separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
 
   - offline
+
+exclude_docs: |
+  **/*.lnk
+  **/*.py
+  overrides/
+  Else/test.md
   
 
-use_directory_urls: true
+use_directory_urls: false
 
  
 #右上角搜索设置
@@ -224,19 +229,14 @@ markdown_extensions:
 extra_javascript:
   # - javascripts/extra.js 
   # - javascripts/bannerSlider.js
-  - https://cdn.jsdelivr.net/gh/Wcowin/Wcowin.github.io@main/docs/javascripts/extra.js  # extra的cdn
   - javascripts/mathjax.js
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-  - javascripts/geren.js
-  - javascripts/mathjax-config.js
   # - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML
   # - https://cdn.jsdelivr.net/npm/gitalk@latest/dist/gitalk.min.js
   # - https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/js/social-share.min.js
   # - javascripts/backbound1.js
   # - https://cdn.jsdelivr.net/npm/mermaid@10.0.2/dist/add-html-label-6e56ed67.min.js
   # - https://res.zvo.cn/translate/translate.js  # Translate
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 
 extra_css:
@@ -247,6 +247,7 @@ extra_css:
   # - stylesheets/flink.css
   # - assets/stylesheets/portfolio.css #个人简历 
   - stylesheets/bannerSlider.css
+  - stylesheets/kinlau.css
   # - https://cdn.jsdelivr.net/gh/Wcowin/Wcowin.github.io@main/docs/stylesheets/extra.css # extra.css的CDN
   # - stylesheets/extra1.css
   # - stylesheets/video.css
@@ -255,7 +256,6 @@ extra_css:
   # - ckplayer/css/ckplayer.css
   # - https://cdn.staticfile.org/font-awesome/4.7.0/css/font-awesome.css
   # - https://cdnjs.cloudflare.com/ajax/libs/social-share.js/1.0.16/css/share.min.css
-  - https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css  #字体 
   # - https://chinese-fonts-cdn.deno.dev/packages/lxgwwenkai/dist/LXGWWenKai-Bold/result.css
 
 # watch:

@@ -1,22 +1,8 @@
 ---
-title: 分类
-hide:
-  #- navigation # 显示右
-  #- toc #显示左
-  - footer
-  - feedback
+title: 分类索引
 ---
-<!-- # Tags -->
-<!-- !!! tip
-    以下是网站文章的分类，点击可跳转到对应分类下的文章 -->
-    
-<div class="grid cards" markdown>
+# 分类索引
 
--   :material-clock-fast:{ .lg .middle } __tips__
+[机械结构知识库](index.md)　·　[设计笔记](work/index.md)　·　[机械组自学](RM/机械组自学内容一览.md)　·　[大学与升学](EMM/Contents.md)
 
-    ---
-
-    以下是网站文章的分类，点击可跳转到对应分类下的文章
-
-</div>
-
+<!-- material/tags -->

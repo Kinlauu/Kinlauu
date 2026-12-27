@@ -1,3 +1,10 @@
-[Lec.03轴系.pdf](Lec.03轴系.pdf)
+---
+title: 轴系
+tags: [RoboMaster]
+---
 
-  <iframe src="https://docs.google.com/viewer?url=https://github.com/Kinlauu/Kinlauu/raw/main/docs/RM/PPT/Lec.03轴系.pdf&embedded=true" style="width:100%; height:600px;" frameborder="0"></iframe>
+# 轴系
+
+[阅读原版讲义](Lec.03轴系.pdf)　·　[回到知识地图](../../index.md#t8)
+
+<iframe src="Lec.03轴系.pdf" title="Lec.03轴系" style="width:100%; height:72vh" loading="lazy"></iframe>
