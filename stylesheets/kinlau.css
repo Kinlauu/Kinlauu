@@ -1,0 +1,6 @@
+[data-md-color-scheme=default]{--md-primary-fg-color:#22262a;--md-accent-fg-color:#da510e;--md-typeset-a-color:#bc480f}
+[data-md-color-scheme=slate]{--md-accent-fg-color:#ff9459;--md-typeset-a-color:#ffa36c}
+.md-typeset{line-height:1.9}.md-typeset h1,.md-typeset h2{font-weight:700;color:var(--md-default-fg-color)}
+.md-typeset h2{margin-top:2.2em}.md-typeset blockquote{border-left-color:#ff6921}
+.md-header,.md-tabs{background:#22262a}.md-header__title{font-weight:700}
+.md-typeset a:hover{text-decoration:underline}.md-typeset iframe{border:0}
