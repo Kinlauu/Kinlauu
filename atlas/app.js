@@ -113,7 +113,7 @@ async function find(all){
   const pool=all&&local?[...docs,...articles]:library()
   const rows=pool.filter(d=>g===''||(g==='new'?d.uploaded:matches(d,+g))).map(d=>[d,
     d.name.toLowerCase().includes(q)?4:(d.summary||'').toLowerCase().includes(q)?3:d.ids.some(i=>topics[i].name.toLowerCase().includes(q))?2:hits.includes(d.id)?1:0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])
-  const tt=topics.filter(t=>[t.q,t.a,t.name,t.task,t.eq,t.id===14?'轮腿四连杆 传动角 杆长优化 RM连杆机构 闭合余量 交互试验':'',groups[t.group].name,state[t.id]?.memo,...t.keys].join(' ').toLowerCase().includes(q))
+  const tt=topics.filter(t=>[t.q,t.a,t.name,t.task,t.eq,...(designCases[t.id]?.slice(0,5)||[]),t.id===14?'轮腿四连杆 传动角 杆长优化 RM连杆机构 闭合余量 交互试验':'',groups[t.group].name,state[t.id]?.memo,...t.keys].join(' ').toLowerCase().includes(q))
   $('#found').innerHTML=(all?'<h3>'+(q?'知识点':'常用知识点')+'</h3>'+tt.slice(0,q?32:6).map(t=>tlink(t.id)).join(''):'')+'<h3>资料 · '+rows.length+'</h3>'+list(rows)
 }
 async function read(id){
@@ -271,10 +271,14 @@ async function init(){
   ready=true;route()
 }
 const bookScript=document.createElement('script')
-bookScript.src='./atlas/manual.js'
+bookScript.src='./atlas/manual.js?v=2'
 bookScript.onload=init
 bookScript.onerror=()=>{main.textContent='未加载手册，请刷新页面或重新启动学习站。'}
-document.head.append(bookScript)
+const caseScript=document.createElement('script')
+caseScript.src='./atlas/design.js?v=2'
+caseScript.onload=()=>document.head.append(bookScript)
+caseScript.onerror=bookScript.onerror
+document.head.append(caseScript)
 
 function practicePanel(){
   if(!quiz.length)return ''

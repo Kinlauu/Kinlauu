@@ -93,7 +93,7 @@ function renderLesson(i){
   const also=articles.filter(d=>d.ids.includes(i))
   const practical=i===14
   handbook(`<article class="reading"><h1><span>${chapterNo(i)}</span>　${practical?'轮腿四连杆的轨迹与杆长优化':t.name}</h1>
-    ${practical?linkageArticle():`<p class="lead">${t.q}</p><h2>设计思路</h2><p>${t.a}</p><div class="formula">${t.eq}</div>
+    ${practical?linkageArticle():`${designLesson(t)}
     ${i===4?belt():''}
     ${[12,13,15,28].includes(i)?`<a class="feature" href="#t14">${sketch(3)}<div><small>试一试　/　4.3</small><h3>轮腿四连杆运动简图</h3><p>拖动输入杆，查看传动角如何变化。</p></div>${icon('right')}</a>`:''}`}
     <h2>动手练习</h2><p>${t.task}</p>
@@ -108,6 +108,7 @@ function renderLesson(i){
     ${practical?handbookRefs:''}</article>`,t.group,i)
   if(i===4){$('#belt').oninput=calcBelt;calcBelt()}
   if(practical)mountLinkage()
+  else mountDesign(i)
   $('#memo').oninput=()=>{saveMemo(i);$('#saved').textContent='已自动保存在此浏览器'}
 }
 
@@ -126,6 +127,7 @@ function linkageArticle(){
     <div id="closure"></div>
   </div>
   <p class="labCaption">图 4.3.1　橙色为输入杆，蓝色虚线是连杆中点 P 的轨迹。只分析铰点几何，未计入杆件厚度、间隙和碰撞。</p>
+  ${chartPanel()}
   <h2>用闭环条件筛掉不可达姿态</h2>
   <p>给定输入角后，B 的位置已知。以 B、D 为圆心，分别以 BC 和 CD 为半径画圆。交点就是 C。两个交点对应两种装配方式，相切时两条分支重合。</p>
   <div class="formula">BD² = AB² + AD² − 2 AB · AD · cos α<br>163 mm ≤ BD ≤ 283 mm</div>
@@ -137,7 +139,7 @@ function linkageArticle(){
   <h2>回到末端轨迹优化</h2>
   <p>原优化笔记要求末端 E 沿 x = 0 运动，以横坐标偏差的平方和为目标。上图用中点 P 示范轨迹变化。复现 E 点时，还需把它在连杆上的安装方向和偏移量放进同一坐标系，不能用 P 的轨迹代替。</p>
   <div class="formula">S = Σ x<sub>E</sub>²　　最大偏差 = max |x<sub>E</sub>|</div>
-  <p>对每组候选尺寸，先筛掉无法闭合的区间，锁定装配分支，再用相同采样点数比较最大偏差、竖直行程和最小传动角。最终把候选方案放回装配体检查碰撞。</p>`
+  <p>对每组候选尺寸，先筛掉无法闭合的区间，锁定装配分支，再用相同采样点数比较最大偏差、竖直行程和最小传动角。最终把候选方案放回装配体检查碰撞。</p>${referenceRow(14)}`
 }
 function fourbar(a,d,sign=1){
   const rad=a*Math.PI/180,L=223,r=60
@@ -174,6 +176,7 @@ function mountLinkage(){
     }
     shapes+=seg(A,B,'#ff6c24',9)+Object.entries(C?{A,B,C,D,P}:{A,B,D}).map(pin).join('')
     plot.innerHTML=shapes
+    linkageChart(d,a)
     $('#angleVal').textContent=a.toFixed(1)+'°'
     $('#baseVal').textContent=d.toFixed(2)+' mm'
     $('#bd').textContent=dist.toFixed(2)+' mm'
@@ -183,6 +186,9 @@ function mountLinkage(){
     $('#closure').className=range<0?'warn':''
   }
   function stop(){cancelAnimationFrame(frame);frame=null;play.textContent='播放行程'}
+  document.querySelectorAll('.curvePresets button').forEach(b=>{
+    b.onclick=()=>{stop();alpha.value=105;base.value=b.dataset.base;draw()}
+  })
   alpha.oninput=base.oninput=()=>{stop();draw()}
   $('#resetLab').onclick=()=>{stop();sign=1;alpha.value=90;base.value=108.89;draw()}
   $('#caseLab').onclick=()=>{stop();alpha.value=105;base.value=140;draw()}

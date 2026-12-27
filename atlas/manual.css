@@ -107,3 +107,35 @@ body:has(.handbook) header{border-bottom:none}
   .manBody h1{font-size:25px}.comparison{font-size:13px}.comparison td,.comparison th{padding:8px 4px}
 }
 @media(min-width:761px) and (max-width:945px){header nav{gap:13px;font-size:13px}header .bar{gap:18px}header .actions{gap:6px}header .primary{padding:0 10px}}
+
+/* Worked examples and parameter diagrams */
+.reading .principle{margin:24px 0 8px;font-size:19px;line-height:1.65}
+.exhibit{margin:22px 0 28px;background:#f7f9fb;border:1px solid #dde3e8;border-radius:12px;overflow:hidden}
+.exhead,.exStats,.exControl,.refRow{display:flex;align-items:center;gap:14px}
+.exhead{justify-content:space-between;padding:13px 20px;font-size:14px;background:#fff;border-bottom:1px solid #e0e5e9;font-weight:600}
+.exhead button,.refRow a{color:#b44611;font-size:14px}
+.exhibit svg{width:100%;display:block;background:radial-gradient(#cfd9df .65px,transparent .86px) 0 0/15px 15px;color:#445460;fill:#445460;font-family:var(--body)}
+.exStats,.exControl{padding:16px 20px;background:white;border-top:1px solid #e2e7eb;font-size:15px;font-variant-numeric:tabular-nums}
+.exStats strong{flex:1;color:#185f79;text-align:center}
+.exStats strong+strong{color:#b54610;border-left:1px solid #dde3e7}
+.exControl input,.exControl label{margin:0;padding:0}
+.exControl input{flex:1;min-width:50px;accent-color:#ea631f;cursor:pointer}
+.exControl output{min-width:80px;text-align:right;font-weight:600}
+.exhibit figcaption,.manBody p.exTag{font-size:13px;line-height:1.7;color:#636f7b}
+.exhibit figcaption{padding:13px 20px;border-top:1px solid #e3e8ec}
+.curvePresets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 12px 13px;justify-content:center;color:#445366;font-size:14px}
+.curvePresets button{border:1px solid #c6d4dc;border-radius:6px;padding:7px 10px;background:white;color:#155d77;cursor:pointer;font-size:13px}
+.curvePresets button:hover{border-color:#146d8b}
+.curvePresets button[aria-pressed=true]{background:#146d8b;color:white;border-color:#146d8b}
+@media(max-width:540px){.curvePresets span{width:100%;text-align:center}.curvePresets button{padding:7px 6px}}
+.exhibit #worstCase{font-size:15px;padding:16px 20px;background:white;line-height:1.8}
+.refRow{flex-wrap:wrap;gap:7px 12px;margin:18px 0;color:#63717b;font-size:14px}
+.refRow span{background:#f0f3f5;border-radius:5px;padding:3px 8px;font-size:13px}
+.refRow a:hover{text-decoration:underline}
+@media(max-width:760px){
+  .exStats,.exControl,.exhead{gap:8px;padding:12px;font-size:13px}
+  .exControl label,.exhead button{font-size:13px}
+  .exStats strong+strong{padding-left:7px}
+  .exControl output{min-width:60px}
+  .exhibit figcaption,.exhibit #worstCase{padding:12px}
+}
